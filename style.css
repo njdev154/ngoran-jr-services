@@ -71,3 +71,4 @@ header{background:var(--bg);backdrop-filter:none}
 body{overflow-x:clip}
 @media(max-width:700px){.chips{flex-wrap:wrap;overflow:visible;margin-inline:0;padding-inline:0}#travaux .grid{display:grid;overflow:visible}body{padding-bottom:4.6rem}footer{padding-bottom:2rem}}
 html{overflow-x:clip}.hero{overflow:hidden}.band{transform:none}.shot img{object-position:left top}
+main{padding-bottom:4rem}
