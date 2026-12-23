@@ -73,3 +73,4 @@ body{overflow-x:clip}
 html{overflow-x:clip}.hero{overflow:hidden}.band{transform:none}.shot img{object-position:left top}
 main{padding-bottom:4rem}
 .act{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.8rem}.act a{border:1.5px solid var(--a);border-radius:99px;padding:.45rem .9rem;font-weight:600;font-size:.9rem;color:var(--a)}.act a:first-child{background:var(--a);color:#fff}@media(min-width:701px){.wa{padding:.55rem .9rem;font-size:.85rem}footer{padding-bottom:5rem}.links a{padding:1.1rem 1.8rem}}
+.prix{color:var(--a);font-weight:700;font-size:1.05rem}
