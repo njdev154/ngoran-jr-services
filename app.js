@@ -14,8 +14,6 @@ const o=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.cl
 if(!calm&&matchMedia('(hover:hover)').matches){document.querySelectorAll('.card').forEach(c=>{c.onpointermove=e=>{const r=c.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;c.style.setProperty('--x',x+'px');c.style.setProperty('--y',y+'px');c.style.transform=`perspective(800px) rotateX(${(.5-y/r.height)*7}deg) rotateY(${(x/r.width-.5)*7}deg) translateY(-8px)`};c.onpointerleave=()=>c.style.transform=''});
 document.querySelectorAll('.btn').forEach(b=>{b.onpointermove=e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.2}px,${(e.clientY-r.top-r.height/2)*.3}px)`};b.onpointerleave=()=>b.style.transform=''})}
 
-/* lettres qui bougent sous le curseur */
-document.querySelectorAll('h1 span,h2').forEach(h=>{const txt=h.textContent;h.setAttribute('aria-label',txt);h.innerHTML=txt.split(' ').map(w=>'<span class="wd" aria-hidden="true">'+[...w].map(c=>'<span class="l">'+c+'</span>').join('')+'</span>').join(' ')});
 /* la zone de saisie reconnaît le service */
 const mots=[/vitrine|boutique|en ligne|commerce/,/application|gestion|réservation|complet/,/maquette|écran/,/logo|identité/,/affiche|flyer|annonce|promo/,/\bcv\b|stage|emploi/];
 t.addEventListener('input',()=>{const v=t.value.toLowerCase(),f=[];[...$('c').children].forEach((b,i)=>{const h=mots[i].test(v);b.classList.toggle('hint',h);h&&f.push(b.textContent)});$('h').textContent=f.length?'Service repéré : '+f.join(', ')+'.':'Votre message part sur mon WhatsApp.'});
