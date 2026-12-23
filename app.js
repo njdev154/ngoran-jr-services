@@ -21,7 +21,7 @@ t.addEventListener('input',()=>{const v=t.value.toLowerCase(),f=[];[...$('c').ch
 const suivre=()=>{const d=document.documentElement;$('bar').style.transform=`scaleX(${scrollY/(d.scrollHeight-innerHeight||1)})`};addEventListener('scroll',suivre,{passive:true});suivre();
 /* curseur contextuel, comme sur le portfolio */
 if(!calm&&matchMedia('(pointer:fine)').matches){const c=$('cur'),p=$('dot');let x=0,y=0,a=0,b=0;
-addEventListener('pointermove',e=>{x=e.clientX;y=e.clientY;document.body.classList.add('on-cur');p.style.left=x+'px';p.style.top=y+'px';const el=e.target,say=el.closest('.card');const link=el.closest('a,button,summary');c.classList.toggle('link',!!link);c.classList.toggle('say',!!say&&!link);c.textContent=say&&!link?(say.classList.contains('shot')?'Aperçu':'Choisir'):''});
+addEventListener('pointermove',e=>{x=e.clientX;y=e.clientY;document.body.classList.add('on-cur');p.style.left=x+'px';p.style.top=y+'px';const el=e.target,say=el.closest('.card');const link=el.closest('a,button,summary');c.classList.toggle('link',!!link);c.classList.toggle('say',!!say&&!link&&!say.classList.contains('shot'));c.textContent=say&&!link&&!say.classList.contains('shot')?'Choisir':''});
 document.documentElement.onpointerleave=()=>document.body.classList.remove('on-cur');
 (function suit(){a+=(x-a)*.18;b+=(y-b)*.18;c.style.left=a+'px';c.style.top=b+'px';requestAnimationFrame(suit)})();
 /* une carte de service se choisit d'un clic */
