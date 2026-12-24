@@ -93,3 +93,4 @@ header nav{align-items:center}
 @media(max-width:700px){nav a[href="contact.html"]{text-align:center;margin-top:.6rem}#mail{grid-template-columns:1fr}.profil>img{aspect-ratio:1}.dock{left:.6rem;right:.6rem;bottom:calc(.5rem + env(safe-area-inset-bottom,0px));padding:.5rem;border-radius:99px}}
 @media(max-width:700px){.contact{grid-template-columns:minmax(0,1fr)}.profil>img{aspect-ratio:4/3}}@media(min-width:961px){.infos{margin-top:-24px}}
 @media(max-width:700px){.infos{margin:10px 0 0}}
+.apropos{border-radius:28px;padding:2rem}.apropos .btn{margin-top:1rem}.card .btn{text-align:center;margin-top:auto}
