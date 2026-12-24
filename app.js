@@ -38,3 +38,8 @@ catch(x){etat.textContent='L’envoi a échoué. Votre texte est conservé : ré
 const copie=async(v,b,ok)=>{const t=b.textContent;try{await navigator.clipboard.writeText(v);b.textContent=ok}catch(x){b.textContent=v}setTimeout(()=>b.textContent=t,2500)};
 q('copier').onclick=e=>copie('0161506296',e.currentTarget,'Numéro copié');
 q('partager').onclick=async e=>{const u='https://njdev154.github.io/ngoran-jr-services/';if(navigator.share){try{await navigator.share({title:'ngoran.jr services',url:u})}catch(x){}}else copie(u,e.currentTarget,'Lien copié')}})();
+/* entrée animée au défilement : le contenu reste visible si le script échoue */
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver'in window){
+const vus=new IntersectionObserver(l=>l.filter(e=>e.isIntersecting).forEach((e,i)=>{vus.unobserve(e.target);const g=e.target.matches('.voie:nth-child(odd),.faq>div:first-child,ol li:nth-child(odd)');
+e.target.animate([{opacity:0,translate:g?'-40px 0':'0 45px',scale:.94},{opacity:1,translate:'0 0',scale:1}],{duration:750,delay:i*110,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'})}),{threshold:.15});
+document.querySelectorAll('main h2,main section>p,.card,.voie,.panneau,.payer,ol li,.faq>div,details,.links a,.ask').forEach(x=>vus.observe(x))}

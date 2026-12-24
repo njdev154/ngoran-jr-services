@@ -102,3 +102,13 @@ header nav{align-items:center}
 .faq{display:grid;gap:2rem;grid-template-columns:minmax(0,1fr) minmax(0,2fr);align-items:start}.faq details{border-radius:18px;padding:1.1rem 1.3rem;margin-bottom:.8rem}.faq summary{display:flex;justify-content:space-between;gap:1rem;list-style:none}.faq summary::-webkit-details-marker{display:none}.faq summary::after{content:"+";color:var(--a);font-size:1.5rem;transition:rotate .3s}.faq details[open] summary::after{rotate:45deg}
 @media(max-width:700px){.voies,.faq{grid-template-columns:minmax(0,1fr)}.pay{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem}.pay figure{width:auto;height:80px;padding:.5rem;flex-direction:column;gap:.2rem}.pay .wv img{width:40px;height:40px}}
 body:not(.on-cur) .cur,body:not(.on-cur) .dot{visibility:hidden}
+/* paiements centrés et mouvement */
+.payer{text-align:center;padding:2rem 1.2rem}.pay{display:grid!important;grid-template-columns:repeat(3,minmax(0,220px));justify-content:center;gap:1rem;margin-top:1.3rem}
+.pay figure,.pay .wv{width:auto!important;height:130px!important;margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.4rem;padding:1rem;transition:transform .35s var(--e),box-shadow .35s;animation:flotte 4s ease-in-out infinite}.pay figure:nth-child(2){animation-delay:-1.3s}.pay figure:nth-child(3){animation-delay:-2.6s}
+.pay figure img{max-width:100%;max-height:80px;width:auto;height:auto;object-fit:contain}.pay figure:not(.wv) img{height:80px}.pay .wv img{width:64px!important;height:64px!important}
+.pay figure:hover{box-shadow:0 18px 36px #1b587333;animation-play-state:paused}
+@keyframes flotte{50%{translate:0 -10px}}
+.btn{position:relative;overflow:hidden}.btn::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(90deg,transparent,#ffffff66,transparent);transform:skewX(-20deg);animation:reflet 3.5s ease-in-out infinite}@keyframes reflet{60%,100%{left:130%}}
+.voies .voie:hover small,.links a:hover{letter-spacing:.04em}.shot:hover{transform:translateY(-10px)}
+@media(max-width:700px){.pay{gap:.5rem}.pay figure,.pay .wv{height:104px!important;padding:.5rem}.pay figure:not(.wv) img{height:auto;max-height:56px}.pay .wv img{width:46px!important;height:46px!important}}
+@media(prefers-reduced-motion:reduce){.pay figure,.btn::after{animation:none}}
